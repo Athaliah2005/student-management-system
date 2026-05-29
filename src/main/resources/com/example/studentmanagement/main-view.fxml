@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="0"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.studentmanagement.controller.StudentController"
+      style="-fx-background-color: #f4f6f8;">
+
+    <!-- Top bar -->
+    <HBox alignment="CENTER_LEFT" spacing="10"
+          style="-fx-background-color: #2c3e50; -fx-padding: 14 24 14 24;">
+        <Label text="👩‍🎓 Student Records"
+               style="-fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: white;" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Button text="← Dashboard" onAction="#handleBackToDashboard"
+                style="-fx-background-color: white; -fx-text-fill: #2c3e50; -fx-font-weight: bold;" />
+    </HBox>
+
+    <VBox spacing="14" style="-fx-padding: 20 24 20 24;" VBox.vgrow="ALWAYS">
+
+        <!-- Search bar -->
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <TextField fx:id="txtSearch" promptText="Search by name, course, or year…"
+                       prefWidth="340" />
+            <Button text="🔍 Search" onAction="#handleSearch"
+                    style="-fx-background-color: #2c3e50; -fx-text-fill: white; -fx-font-weight: bold;" />
+            <Button text="✖ Clear" onAction="#handleClearSearch"
+                    style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-font-weight: bold;" />
+        </HBox>
+
+        <!-- Action buttons -->
+        <HBox spacing="10">
+            <Button text="➕  Add Student" onAction="#handleAdd"
+                    prefHeight="34"
+                    style="-fx-background-color: #27ae60; -fx-text-fill: white;
+                           -fx-font-weight: bold; -fx-background-radius: 4;" />
+            <Button text="✏️  Edit" onAction="#handleEdit"
+                    prefHeight="34"
+                    style="-fx-background-color: #2980b9; -fx-text-fill: white;
+                           -fx-font-weight: bold; -fx-background-radius: 4;" />
+            <Button text="🗑️  Delete" onAction="#handleDelete"
+                    prefHeight="34"
+                    style="-fx-background-color: #e74c3c; -fx-text-fill: white;
+                           -fx-font-weight: bold; -fx-background-radius: 4;" />
+        </HBox>
+
+        <!-- Status label -->
+        <Label fx:id="lblStatus" text=" "
+               style="-fx-font-style: italic; -fx-text-fill: #555;" />
+
+        <!-- Table -->
+        <TableView fx:id="table" VBox.vgrow="ALWAYS"
+                   style="-fx-background-color: white; -fx-border-color: #dce1e7;
+                          -fx-border-radius: 4; -fx-background-radius: 4;">
+            <columns>
+                <TableColumn fx:id="colId"     text="ID"         prefWidth="60" />
+                <TableColumn fx:id="colName"   text="Name"       prefWidth="250" />
+                <TableColumn fx:id="colCourse" text="Course"     prefWidth="200" />
+                <TableColumn fx:id="colYear"   text="Year Level" prefWidth="150" />
+            </columns>
+            <placeholder>
+                <Label text="No student records found." style="-fx-text-fill: #aaa;" />
+            </placeholder>
+        </TableView>
+
+        <Label text="Tip: Click a row to select it, then use Edit or Delete."
+               style="-fx-font-size: 11px; -fx-text-fill: #999;" />
+    </VBox>
+</VBox>

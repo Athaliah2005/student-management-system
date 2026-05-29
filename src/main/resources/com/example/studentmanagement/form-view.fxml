@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="0"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.studentmanagement.controller.FormController"
+      style="-fx-background-color: #f4f6f8;">
+
+    <!-- Top bar -->
+    <HBox alignment="CENTER_LEFT" spacing="10"
+          style="-fx-background-color: #2c3e50; -fx-padding: 14 24 14 24;">
+        <Label fx:id="formTitleLabel" text="Student Form"
+               style="-fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: white;" />
+    </HBox>
+
+    <VBox spacing="20" style="-fx-padding: 30 36 30 36;">
+
+        <GridPane hgap="14" vgap="16">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="30" />
+                <ColumnConstraints percentWidth="70" />
+            </columnConstraints>
+
+            <Label text="Full Name:" GridPane.rowIndex="0" GridPane.columnIndex="0"
+                   style="-fx-font-weight: bold;" />
+            <TextField fx:id="txtName" promptText="Enter student name"
+                       GridPane.rowIndex="0" GridPane.columnIndex="1" />
+
+            <Label text="Course:" GridPane.rowIndex="1" GridPane.columnIndex="0"
+                   style="-fx-font-weight: bold;" />
+            <TextField fx:id="txtCourse" promptText="e.g. BSIT, BSCS"
+                       GridPane.rowIndex="1" GridPane.columnIndex="1" />
+
+            <Label text="Year Level:" GridPane.rowIndex="2" GridPane.columnIndex="0"
+                   style="-fx-font-weight: bold;" />
+            <ChoiceBox fx:id="cbYear"
+                       GridPane.rowIndex="2" GridPane.columnIndex="1"
+                       maxWidth="1.7976931348623157E308" />
+        </GridPane>
+
+        <Label fx:id="lblStatus" text=" "
+               style="-fx-font-style: italic;" />
+
+        <HBox spacing="12">
+            <Button text="💾  Save" onAction="#handleSave"
+                    prefWidth="140" prefHeight="36"
+                    style="-fx-background-color: #27ae60; -fx-text-fill: white;
+                           -fx-font-weight: bold; -fx-background-radius: 4;" />
+            <Button text="✖  Cancel" onAction="#handleCancel"
+                    prefWidth="140" prefHeight="36"
+                    style="-fx-background-color: #95a5a6; -fx-text-fill: white;
+                           -fx-font-weight: bold; -fx-background-radius: 4;" />
+        </HBox>
+    </VBox>
+</VBox>

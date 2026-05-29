@@ -1,0 +1,26 @@
+package com.example.studentmanagement.util;
+
+import io.github.cdimascio.dotenv.Dotenv;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
+/**
+ * Provides JDBC connections using values from the .env file.
+ * Never hardcode credentials — always use .env.
+ */
+public final class Database {
+
+    private static final Dotenv ENV = Dotenv.load();
+
+    private Database() {}
+
+    public static Connection getConnection() throws SQLException {
+        return DriverManager.getConnection(
+                ENV.get("DB_URL"),
+                ENV.get("DB_USER"),
+                ENV.get("DB_PASSWORD")
+        );
+    }
+}
